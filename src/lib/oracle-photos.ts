@@ -96,8 +96,8 @@ export const ORACLE_HOMES_TILES: ReadonlyArray<Shot & { caption: string }> = [
 export const ORACLE_LIFE_PHOTOS: Array<{ src: string; alt: string; caption: string }> = [
   { src: '/oracle/lounge.jpg', alt: 'The shared lounge and dining room at Oracle', caption: 'The lounge' },
   { src: '/oracle/kitchen.jpg', alt: 'The kitchen at Oracle with wood cabinetry and a central island', caption: 'The kitchen' },
-  { src: '/oracle/hero.jpg', alt: 'The lawn at Oracle, with palms and a flower border', caption: 'The garden' },
-  { src: '/oracle/courtyard.jpg', alt: 'The planted courtyard at Oracle, with pool and balconied wings', caption: 'The courtyard' },
+  { src: '/oracle/verandah.jpg', alt: 'The covered verandah at Oracle, along the lawn and flower border', caption: 'The verandah' },
+  { src: '/oracle/dining.jpg', alt: 'The dining room at Oracle, with a glass table set for six', caption: 'The dining room' },
   { src: '/oracle/spotlight-court.jpg', alt: 'House 1 at Oracle, the entrance court with the balcony and a royal palm', caption: 'House 1' },
   { src: '/oracle/spotlight-lawn.jpg', alt: 'House 2 at Oracle, the cream residence and tropical lawn', caption: 'House 2' },
   { src: '/oracle/quiet-corner.jpg', alt: 'A quiet reading corner at Oracle', caption: 'A quiet corner' },

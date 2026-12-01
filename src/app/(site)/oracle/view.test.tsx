@@ -61,13 +61,13 @@ describe('OracleView', () => {
     expect(screen.getByRole('heading', { name: 'The day, in pictures.' })).toHaveAttribute('id', 'oracle-life-title');
     expect(screen.getByRole('img', { name: 'The shared lounge and dining room at Oracle' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'The kitchen at Oracle with wood cabinetry and a central island' })).toHaveAttribute('src', '/oracle/kitchen.jpg');
-    expect(screen.getByRole('img', { name: 'The planted courtyard at Oracle, with pool and balconied wings' })).toHaveAttribute('src', '/oracle/courtyard.jpg');
+    expect(screen.getByRole('img', { name: 'The covered verandah at Oracle, along the lawn and flower border' })).toHaveAttribute('src', '/oracle/verandah.jpg');
+    expect(screen.getByRole('img', { name: 'The dining room at Oracle, with a glass table set for six' })).toHaveAttribute('src', '/oracle/dining.jpg');
     expect(screen.getByText('The kitchen')).toBeInTheDocument();
-    expect(screen.getByText('The courtyard')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'The lawn at Oracle, with palms and a flower border' })).toHaveAttribute('src', '/oracle/hero.jpg');
+    expect(screen.getByText('The verandah')).toBeInTheDocument();
+    expect(screen.getByText('The dining room')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'House 1 at Oracle, the entrance court with the balcony and a royal palm' })).toHaveAttribute('src', '/oracle/spotlight-court.jpg');
     expect(screen.getByRole('img', { name: 'House 2 at Oracle, the cream residence and tropical lawn' })).toHaveAttribute('src', '/oracle/spotlight-lawn.jpg');
-    expect(screen.getByText('The garden')).toBeInTheDocument();
     expect(screen.getByText('House 1')).toBeInTheDocument();
     expect(screen.getByText('House 2')).toBeInTheDocument();
     expect(container.querySelector('[aria-labelledby="oracle-independence"] img')).toHaveAttribute('src', '/oracle/exterior.jpg');
