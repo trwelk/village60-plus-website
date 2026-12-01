@@ -12,7 +12,8 @@ import { cn } from '@/lib/cn';
 import type { SiteContact } from '@/lib/contact';
 import { isContentStatus, isFuture } from '@/lib/content-status';
 import type { ResidenceContent } from '../homes/[slug]/view';
-import { ORACLE_INDEPENDENCE, ORACLE_LIFE_PHOTOS } from '@/lib/oracle-photos';
+import { ORACLE_INDEPENDENCE, ORACLE_LIFE_PHOTOS, oracleRoomPhoto } from '@/lib/oracle-photos';
+import { sitePhoto } from '@/lib/site-photo';
 import { RoomFilmstrip, type FilmstripRoom } from './room-filmstrip';
 
 function Region({ name, children }: { name: string; children: ReactNode }) {
@@ -67,11 +68,11 @@ function completeOracleRooms(rooms: Room[]): Room[] {
   const byName = new Map(rooms.map((room) => [room.name, room]));
   const publishedEight = rooms.length === PUBLISHED_EIGHT.length && PUBLISHED_EIGHT.every((name) => byName.has(name));
   if (!publishedEight) return rooms;
-  return ORACLE_ROOMS.map(([name, house], index) => {
+  return ORACLE_ROOMS.map(([name, house]) => {
     const published = byName.get(name);
     if (published) return published;
-    const source = rooms[index % rooms.length]?.image;
-    return { _key: name, name, house, summary: null, facts: [], image: source ? { ...source, alt: name } : null };
+    const shot = oracleRoomPhoto(name);
+    return { _key: name, name, house, summary: null, facts: [], image: shot ? sitePhoto(shot.src, shot.alt) : null };
   });
 }
 

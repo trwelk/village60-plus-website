@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { EnquiryButton } from '@/components/forms/EnquiryPanel';
 import type { ResidenceCardData } from '@/components/content/ResidenceCard';
-import { ORACLE_HERO, ORACLE_HOMES_PAGE_HERO, ORACLE_HOMES_TILES } from '@/lib/oracle-photos';
+import { ORACLE_HERO, ORACLE_HOMES_TILES } from '@/lib/oracle-photos';
 import { residencePath } from '@/lib/routes';
 
 const ESTABLISHED = ['tranquility', 'serenity', 'house-on-the-hill', 'enchanted-fields'] as const;
@@ -14,7 +14,10 @@ const ESTABLISHED_COPY: Record<(typeof ESTABLISHED)[number], string> = {
   'enchanted-fields': 'A greener setting with more space, nature and a slower rhythm of life.',
 };
 
-const HERO_PHOTO = ORACLE_HOMES_PAGE_HERO;
+const HERO_PHOTO = {
+  src: '/homes/hero.jpg',
+  alt: 'A single-storey home with a terracotta roof, pink and purple bougainvillea, and a garden driveway',
+};
 const ORACLE_PHOTO = ORACLE_HERO;
 const HERITAGE_PHOTO = {
   src: '/look-to-the-future/heritage.jpg',
@@ -142,7 +145,7 @@ export function HomesView({ residences }: { residences: ResidenceCardData[] }) {
   return (
     <main id="main">
       <section aria-labelledby="page-title" data-homes-section="hero" className="relative flex min-h-[100svh] items-center overflow-hidden bg-night text-ivory on-dark">
-        <img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[68%_center]" />
+        <img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-night/78 via-night/32 to-transparent" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/35 via-transparent to-night/45" />
         <div className="relative z-10 w-full pt-32 pb-16">

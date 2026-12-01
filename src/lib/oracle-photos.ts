@@ -13,12 +13,9 @@ export const ORACLE_INDEPENDENCE: Shot = {
   alt: 'Oracle at Pepiliyana by day, with the carport and landscaped front garden',
 };
 
-/** /homes top hero — Oracle, but not the same frame as the Oracle page (`ORACLE_HERO`). */
-export const ORACLE_HOMES_PAGE_HERO: Shot = ORACLE_INDEPENDENCE;
-
 /** Gallery order for hero, day-in-pictures sections, room strip, and everyday backdrop. */
 export const ORACLE_GALLERY_SCENES: Shot[] = [
-  { src: '/oracle/room-jade.jpg', alt: 'A private room at Oracle with a wooden bed and green bedding' },
+  { src: '/oracle/room-jade.jpg', alt: 'The Jade room at Oracle, with a deep green bedspread' },
   { src: '/oracle/lounge.jpg', alt: 'The shared lounge and dining room at Oracle' },
   { src: '/oracle/sitting.jpg', alt: 'A quiet sitting area with upholstered chairs at Oracle' },
   { src: '/oracle/courtyard.jpg', alt: 'The planted courtyard at Oracle, with pool and balconied wings' },
@@ -52,6 +49,10 @@ const ORACLE_ROOM_PHOTOS: Record<(typeof ORACLE_ROOM_ORDER)[number], Shot> = {
   Emerald: { src: '/oracle/room-emerald.jpg', alt: 'The Emerald room at Oracle' },
 };
 
+export function oracleRoomPhoto(name: string): Shot | null {
+  return ORACLE_ROOM_PHOTOS[name as keyof typeof ORACLE_ROOM_PHOTOS] ?? null;
+}
+
 export const ORACLE_STORY: Shot = {
   src: '/oracle/room-coral.jpg',
   alt: 'The Coral room at Oracle',
@@ -59,11 +60,21 @@ export const ORACLE_STORY: Shot = {
 
 /** Home page (`/`) full-bleed hero. */
 export const ORACLE_HOME_PAGE_HERO: Shot = {
-  src: '/oracle/lounge.jpg',
-  alt: 'The shared lounge and dining room at Oracle',
+  src: '/home/garden.jpg',
+  alt: 'Residents in the garden of a white home with a green tiled roof',
 };
 
-export const ORACLE_SPOTLIGHT_PHOTOS: Shot[] = [ORACLE_HERO, ORACLE_INDEPENDENCE];
+/** Home spotlight only. Order is the large frame, then the overlapping frame. */
+export const ORACLE_SPOTLIGHT_PHOTOS: Shot[] = [
+  {
+    src: '/oracle/spotlight-lawn.jpg',
+    alt: 'Oracle at Pepiliyana, the cream residence and tropical lawn',
+  },
+  {
+    src: '/oracle/spotlight-court.jpg',
+    alt: 'The entrance court at Oracle, with the balcony and a royal palm',
+  },
+];
 
 export const ORACLE_INDEPENDENT_LIVING: Shot = {
   src: '/oracle/sitting.jpg',
@@ -84,7 +95,7 @@ export const ORACLE_HOMES_TILES: ReadonlyArray<Shot & { caption: string }> = [
 
 export const ORACLE_LIFE_PHOTOS: Array<{ src: string; alt: string; caption: string }> = [
   { src: '/oracle/lounge.jpg', alt: 'The shared lounge and dining room at Oracle', caption: 'The lounge' },
-  { src: '/oracle/courtyard.jpg', alt: 'The planted courtyard at Oracle, with pool and balconied wings', caption: 'The garden' },
+  { src: '/oracle/hero.jpg', alt: 'The lawn at Oracle, with palms and a flower border', caption: 'The garden' },
   { src: '/oracle/quiet-corner.jpg', alt: 'A quiet reading corner at Oracle', caption: 'A quiet corner' },
   { src: '/oracle/bedroom.jpg', alt: 'A private bedroom at Oracle with curtains and a tufted headboard', caption: 'Your own room' },
 ];

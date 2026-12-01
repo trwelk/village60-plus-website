@@ -61,7 +61,7 @@ const services: Array<{ title: string; body: string; src: string; alt: string; f
     body: 'Opportunities to build friendships, share experiences and feel part of a caring community.',
     src: '/people/social.jpg',
     alt: 'Residents singing together at a celebration',
-    focus: 'object-[center_28%]',
+    focus: 'object-[72%_28%]',
   },
 ];
 

@@ -6,6 +6,7 @@ export function AwardRecognition() {
       headingId="home-recognition"
       eyebrow="Global recognition"
       imageSide="right"
+      imageAspect="aspect-[600/682]"
       title={
         <>
           Excellence <span className="block">in Elder Care</span>
@@ -15,7 +16,6 @@ export function AwardRecognition() {
         src: '/home/excellence-award.jpg',
         webp: '/home/excellence-award.webp',
         alt: 'The Global Business Excellence Awards 2026 trophy for Excellence in Elder Care, presented to Village 60 Plus.',
-        position: 'center 42%',
       }}
       action={<SplitAction href="/living-and-care">Living and care</SplitAction>}
     >

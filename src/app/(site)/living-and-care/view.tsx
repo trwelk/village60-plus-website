@@ -4,7 +4,7 @@ import { EnquiryButton } from '@/components/forms/EnquiryPanel';
 import { Container } from '@/components/ui/Container';
 import { Heading } from '@/components/ui/Heading';
 import { careServicePath } from '@/lib/routes';
-import { ORACLE_HERO, ORACLE_INDEPENDENT_LIVING, ORACLE_RESIDENTIAL_CARE, ORACLE_STORY } from '@/lib/oracle-photos';
+import { ORACLE_HERO, ORACLE_INDEPENDENT_LIVING, ORACLE_RESIDENTIAL_CARE } from '@/lib/oracle-photos';
 import { PEOPLE_PHOTOS } from '@/lib/site-photos';
 import { cn } from '@/lib/cn';
 
@@ -90,8 +90,8 @@ const EVERYDAY: EverydaySection[] = [
     title: 'Everyday Living at Village 60 Plus',
     intro:
       'Life inside Village 60 Plus comes with a range of organised activities, social experiences, hospitality services and personal assistance designed to make everyday living enjoyable and convenient.',
-    src: ORACLE_STORY.src,
-    alt: ORACLE_STORY.alt,
+    src: '/living-and-care/everyday-living.jpg',
+    alt: 'Two residents planting flowers together in a greenhouse',
     ctaLabel: 'Speak with our team',
   },
   {
@@ -486,7 +486,7 @@ export function LivingCareView() {
   return (
     <main id="main">
       <section aria-labelledby="page-title" className="relative flex min-h-[100svh] items-center overflow-hidden bg-night text-ivory on-dark">
-        <Cover src={HERO_IMAGE} alt="" priority />
+        <Cover src={HERO_IMAGE} alt="" priority className="object-[center_32%]" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-night/78 via-night/32 to-transparent" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/35 via-transparent to-night/45" />
         <div className="relative z-10 w-full pt-32 pb-16">

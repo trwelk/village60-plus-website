@@ -17,6 +17,7 @@ export function SplitFeature({
   title,
   image,
   imageSide,
+  imageAspect = 'aspect-[4/3]',
   action,
   children,
 }: {
@@ -26,6 +27,8 @@ export function SplitFeature({
   title: ReactNode;
   image: SplitImage;
   imageSide: 'left' | 'right';
+  /** Frame ratio. Match a portrait photo so object-cover does not crop it. */
+  imageAspect?: string;
   action?: ReactNode;
   children: ReactNode;
 }) {
@@ -47,7 +50,8 @@ export function SplitFeature({
         </div>
         <div
           className={cn(
-            'relative aspect-[4/3] overflow-hidden rounded-[1.35rem] bg-sand',
+            'relative overflow-hidden rounded-[1.35rem] bg-sand',
+            imageAspect,
             imageLeft ? 'lg:order-1' : 'lg:order-2',
           )}
         >

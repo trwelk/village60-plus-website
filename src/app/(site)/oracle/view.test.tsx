@@ -60,7 +60,7 @@ describe('OracleView', () => {
     expect(screen.getByRole('link', { name: 'Discover life at Oracle' })).toHaveAttribute('href', '#oracle-life');
     expect(screen.getByRole('heading', { name: 'The day, in pictures.' })).toHaveAttribute('id', 'oracle-life-title');
     expect(screen.getByRole('img', { name: 'The shared lounge and dining room at Oracle' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'The planted courtyard at Oracle, with pool and balconied wings' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'The lawn at Oracle, with palms and a flower border' })).toHaveAttribute('src', '/oracle/hero.jpg');
     expect(screen.getByText('The garden')).toBeInTheDocument();
     expect(container.querySelector('[aria-labelledby="oracle-independence"] img')).toHaveAttribute('src', '/oracle/exterior.jpg');
     expect(container.innerHTML).not.toContain('/people/courtyard.jpg');
@@ -124,6 +124,8 @@ describe('OracleView', () => {
       'Opal',
       'Emerald',
     ]);
+    expect(screen.getByRole('img', { name: 'The Pearl room at Oracle' })).toHaveAttribute('src', '/oracle/room-pearl.jpg');
+    expect(screen.getByRole('img', { name: 'The Coral room at Oracle' })).toHaveAttribute('src', '/oracle/room-coral.jpg');
   });
 
   it('shows every named room in one filmstrip', () => {

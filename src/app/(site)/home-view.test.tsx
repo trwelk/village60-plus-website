@@ -120,8 +120,8 @@ describe('HomeView', () => {
     const { container } = renderHome({ oracleImages: HOME_PORTRAITS });
     const spotlight = container.querySelector('[data-home-section="oracle"]') as HTMLElement;
     expect(within(spotlight).getAllByRole('img').map((photo) => photo.getAttribute('src'))).toEqual([
-      '/oracle/hero.jpg',
-      '/oracle/exterior.jpg',
+      '/oracle/spotlight-lawn.jpg',
+      '/oracle/spotlight-court.jpg',
     ]);
   });
 

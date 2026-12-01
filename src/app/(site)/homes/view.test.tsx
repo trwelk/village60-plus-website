@@ -98,6 +98,7 @@ describe('HomesView', () => {
     renderHomes();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1, name: 'A Place for Every Chapter.' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /terracotta roof/ })).toHaveAttribute('src', '/homes/hero.jpg');
     expect(screen.getByRole('link', { name: 'Explore our homes' })).toHaveAttribute('href', '#portfolio');
     expect(screen.getAllByRole('button', { name: 'Enquire' })).toHaveLength(2);
 

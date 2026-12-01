@@ -1,5 +1,4 @@
 import { SplitAction, SplitFeature } from '@/components/content/SplitFeature';
-import { ORACLE_STORY } from '@/lib/oracle-photos';
 
 export function HomeStory() {
   return (
@@ -13,7 +12,11 @@ export function HomeStory() {
           A More Meaningful Tomorrow.
         </>
       }
-      image={ORACLE_STORY}
+      image={{
+        src: '/home/chess.jpg',
+        alt: 'Two residents playing chess in the garden',
+        position: '32% center',
+      }}
       action={<SplitAction href="/our-story">Read our story</SplitAction>}
     >
       <p>

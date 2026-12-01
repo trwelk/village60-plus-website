@@ -8,7 +8,7 @@ export function HomeHero({ video }: { video?: HeroVideo | null }) {
     <section aria-labelledby="page-title" className="relative flex min-h-[100svh] items-center overflow-hidden bg-night text-ivory on-dark">
       <div className="absolute inset-0">
         {/* Client photograph is the designed still. A video, when published, plays over it. */}
-        <img src={ORACLE_HOME_PAGE_HERO.src} alt={ORACLE_HOME_PAGE_HERO.alt} className="h-full w-full object-cover object-[48%_center]" />
+        <img src={ORACLE_HOME_PAGE_HERO.src} alt={ORACLE_HOME_PAGE_HERO.alt} className="h-full w-full object-cover object-[62%_center]" />
         {video ? <VideoHero video={video} fill appearance="watch" /> : null}
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-night/80 via-night/35 to-transparent" />
