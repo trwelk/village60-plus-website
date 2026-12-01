@@ -23,7 +23,7 @@ function Arrow() {
   );
 }
 
-const services: Array<{ title: string; body: string; src: string; alt: string; focus?: string }> = [
+const services: Array<{ title: string; body: string; src: string; alt: string; focus?: string; fit?: 'natural' | 'row' }> = [
   {
     title: 'Comfortable Accommodation',
     body: 'Well-maintained, relaxing living spaces designed to provide comfort, privacy and convenience.',
@@ -33,9 +33,16 @@ const services: Array<{ title: string; body: string; src: string; alt: string; f
   {
     title: 'Nutritious Meals',
     body: "Freshly prepared, balanced meals to support residents' health and wellbeing.",
-    src: '/home/living-room.jpg',
-    alt: 'A dining table beside open doors to the garden',
-    focus: 'object-[78%_center]',
+    src: '/destination-retirement/meals.jpg',
+    alt: 'Sri Lankan rice and curries in clay bowls on banana leaves',
+    fit: 'natural',
+  },
+  {
+    title: 'Peaceful Environment',
+    body: 'A pleasant and welcoming atmosphere where residents can relax and enjoy their surroundings.',
+    src: '/destination-retirement/beach.jpg',
+    alt: 'A palm-lined beach at sunset',
+    fit: 'row',
   },
   {
     title: 'Personal Care and Assistance',
@@ -49,12 +56,6 @@ const services: Array<{ title: string; body: string; src: string; alt: string; f
     body: 'Opportunities to enjoy hobbies, social gatherings, relaxation and outdoor activities.',
     src: '/homes/serenity/serenity-pool.jpg',
     alt: 'The swimming pool at Serenity, beside the white residence',
-  },
-  {
-    title: 'Peaceful Environment',
-    body: 'A pleasant and welcoming atmosphere where residents can relax and enjoy their surroundings.',
-    src: '/destination-retirement/beach.jpg',
-    alt: 'A palm-lined beach at sunset',
   },
   {
     title: 'Community and Companionship',
@@ -136,12 +137,16 @@ export function DestinationRetirementView() {
   );
 }
 
-function Service({ title, body, src, alt, focus }: { title: string; body: string; src: string; alt: string; focus?: string }) {
+function Service({ title, body, src, alt, focus, fit }: { title: string; body: string; src: string; alt: string; focus?: string; fit?: 'natural' | 'row' }) {
+  const frame =
+    fit === 'natural' ? 'aspect-[1024/575] sm:aspect-auto lg:col-span-2'
+    : fit === 'row' ? 'aspect-[3/4] sm:aspect-video sm:col-span-2 lg:col-span-3'
+    : 'aspect-[3/4]';
   return (
-    <li className="relative aspect-[3/4] overflow-hidden rounded-[1.25rem] bg-night">
+    <li className={`relative overflow-hidden rounded-[1.25rem] bg-night ${frame}`}>
       <img src={src} alt={alt} className={`absolute inset-0 h-full w-full object-cover ${focus ?? 'object-center'}`} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-night via-night/75 to-transparent" />
-      <div className="relative flex h-full flex-col justify-end px-5 pb-6 text-center text-ivory">
+      <div className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/75 to-transparent ${fit ? 'h-[62%]' : 'h-[68%]'}`} />
+      <div className="absolute inset-x-0 bottom-0 px-5 pb-6 text-center text-ivory">
         <h3 className="font-display text-[1.35rem] leading-tight font-medium text-balance text-ivory md:text-[1.55rem]">{title}</h3>
         <p className="mt-2 text-[14px] leading-snug text-ivory/90">{body}</p>
       </div>

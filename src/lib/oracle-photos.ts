@@ -15,7 +15,7 @@ export const ORACLE_INDEPENDENCE: Shot = {
 
 /** Gallery order for hero, day-in-pictures sections, room strip, and everyday backdrop. */
 export const ORACLE_GALLERY_SCENES: Shot[] = [
-  { src: '/oracle/room-jade.jpg', alt: 'The Jade room at Oracle, with a deep green bedspread' },
+  { src: '/oracle/room-jade.jpg', alt: 'The Jade room at Oracle, with white linens and a textured wall' },
   { src: '/oracle/lounge.jpg', alt: 'The shared lounge and dining room at Oracle' },
   { src: '/oracle/sitting.jpg', alt: 'A quiet sitting area with upholstered chairs at Oracle' },
   { src: '/oracle/courtyard.jpg', alt: 'The planted courtyard at Oracle, with pool and balconied wings' },
@@ -36,7 +36,7 @@ const ORACLE_ROOM_ORDER = [
   'Emerald',
 ] as const;
 
-const ORACLE_ROOM_PHOTOS: Record<(typeof ORACLE_ROOM_ORDER)[number], Shot> = {
+const ORACLE_ROOM_PHOTOS: Partial<Record<(typeof ORACLE_ROOM_ORDER)[number], Shot>> = {
   Jade: { src: '/oracle/room-jade.jpg', alt: 'The Jade room at Oracle' },
   Onyx: { src: '/oracle/room-onyx.jpg', alt: 'The Onyx room at Oracle' },
   Ruby: { src: '/oracle/room-ruby.jpg', alt: 'The Ruby room at Oracle' },
@@ -60,8 +60,8 @@ export const ORACLE_STORY: Shot = {
 
 /** Home page (`/`) full-bleed hero. */
 export const ORACLE_HOME_PAGE_HERO: Shot = {
-  src: '/home/garden.jpg',
-  alt: 'Residents in the garden of a white home with a green tiled roof',
+  src: '/home/lawn.jpg',
+  alt: 'Residents on the lawn of a white house with a green tiled roof',
 };
 
 /** Home spotlight only. Order is the large frame, then the overlapping frame. */
@@ -95,7 +95,11 @@ export const ORACLE_HOMES_TILES: ReadonlyArray<Shot & { caption: string }> = [
 
 export const ORACLE_LIFE_PHOTOS: Array<{ src: string; alt: string; caption: string }> = [
   { src: '/oracle/lounge.jpg', alt: 'The shared lounge and dining room at Oracle', caption: 'The lounge' },
+  { src: '/oracle/kitchen.jpg', alt: 'The kitchen at Oracle with wood cabinetry and a central island', caption: 'The kitchen' },
   { src: '/oracle/hero.jpg', alt: 'The lawn at Oracle, with palms and a flower border', caption: 'The garden' },
+  { src: '/oracle/courtyard.jpg', alt: 'The planted courtyard at Oracle, with pool and balconied wings', caption: 'The courtyard' },
+  { src: '/oracle/spotlight-court.jpg', alt: 'House 1 at Oracle, the entrance court with the balcony and a royal palm', caption: 'House 1' },
+  { src: '/oracle/spotlight-lawn.jpg', alt: 'House 2 at Oracle, the cream residence and tropical lawn', caption: 'House 2' },
   { src: '/oracle/quiet-corner.jpg', alt: 'A quiet reading corner at Oracle', caption: 'A quiet corner' },
   { src: '/oracle/bedroom.jpg', alt: 'A private bedroom at Oracle with curtains and a tufted headboard', caption: 'Your own room' },
 ];
@@ -117,11 +121,7 @@ export function withOraclePagePhotos<T extends WithPhotos>(residence: T): T {
     rooms: residence.rooms?.map((room) => {
       if (!room?.name) return room;
       const photo = ORACLE_ROOM_PHOTOS[room.name as keyof typeof ORACLE_ROOM_PHOTOS];
-      if (!photo) {
-        const index = ORACLE_ROOM_ORDER.indexOf(room.name as (typeof ORACLE_ROOM_ORDER)[number]);
-        const fallback = ORACLE_GALLERY_SCENES[(index >= 0 ? index : 0) % ORACLE_GALLERY_SCENES.length];
-        return { ...room, image: sitePhoto(fallback.src, room.name ? `${room.name} room at Oracle` : fallback.alt) };
-      }
+      if (!photo) return { ...room, image: null };
       return { ...room, image: sitePhoto(photo.src, photo.alt) };
     }),
   };
