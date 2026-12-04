@@ -66,8 +66,8 @@ describe('OracleView', () => {
     expect(screen.getByText('The kitchen')).toBeInTheDocument();
     expect(screen.getByText('The verandah')).toBeInTheDocument();
     expect(screen.getByText('The dining room')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'House 1 at Oracle, the entrance court with the balcony and a royal palm' })).toHaveAttribute('src', '/oracle/spotlight-court.jpg');
-    expect(screen.getByRole('img', { name: 'House 2 at Oracle, the cream residence and tropical lawn' })).toHaveAttribute('src', '/oracle/spotlight-lawn.jpg');
+    expect(screen.getByRole('img', { name: 'House 1 at Oracle, the cream residence and tropical lawn' })).toHaveAttribute('src', '/oracle/spotlight-lawn.jpg');
+    expect(screen.getByRole('img', { name: 'House 2 at Oracle, the entrance court with the balcony and a royal palm' })).toHaveAttribute('src', '/oracle/spotlight-court.jpg');
     expect(screen.getByText('House 1')).toBeInTheDocument();
     expect(screen.getByText('House 2')).toBeInTheDocument();
     expect(container.querySelector('[aria-labelledby="oracle-independence"] img')).toHaveAttribute('src', '/oracle/exterior.jpg');

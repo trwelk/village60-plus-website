@@ -15,7 +15,7 @@ export const ORACLE_INDEPENDENCE: Shot = {
 
 /** Gallery order for hero, day-in-pictures sections, room strip, and everyday backdrop. */
 export const ORACLE_GALLERY_SCENES: Shot[] = [
-  { src: '/oracle/room-jade.jpg', alt: 'The Jade room at Oracle, with white linens and a textured wall' },
+  { src: '/oracle/room-jade.jpg', alt: 'The Jade room at Oracle, with a green coverlet and a wooden bed' },
   { src: '/oracle/lounge.jpg', alt: 'The shared lounge and dining room at Oracle' },
   { src: '/oracle/sitting.jpg', alt: 'A quiet sitting area with upholstered chairs at Oracle' },
   { src: '/oracle/courtyard.jpg', alt: 'The planted courtyard at Oracle, with pool and balconied wings' },
@@ -98,8 +98,8 @@ export const ORACLE_LIFE_PHOTOS: Array<{ src: string; alt: string; caption: stri
   { src: '/oracle/kitchen.jpg', alt: 'The kitchen at Oracle with wood cabinetry and a central island', caption: 'The kitchen' },
   { src: '/oracle/verandah.jpg', alt: 'The covered verandah at Oracle, along the lawn and flower border', caption: 'The verandah' },
   { src: '/oracle/dining.jpg', alt: 'The dining room at Oracle, with a glass table set for six', caption: 'The dining room' },
-  { src: '/oracle/spotlight-court.jpg', alt: 'House 1 at Oracle, the entrance court with the balcony and a royal palm', caption: 'House 1' },
-  { src: '/oracle/spotlight-lawn.jpg', alt: 'House 2 at Oracle, the cream residence and tropical lawn', caption: 'House 2' },
+  { src: '/oracle/spotlight-lawn.jpg', alt: 'House 1 at Oracle, the cream residence and tropical lawn', caption: 'House 1' },
+  { src: '/oracle/spotlight-court.jpg', alt: 'House 2 at Oracle, the entrance court with the balcony and a royal palm', caption: 'House 2' },
   { src: '/oracle/quiet-corner.jpg', alt: 'A quiet reading corner at Oracle', caption: 'A quiet corner' },
   { src: '/oracle/bedroom.jpg', alt: 'A private bedroom at Oracle with curtains and a tufted headboard', caption: 'Your own room' },
 ];
